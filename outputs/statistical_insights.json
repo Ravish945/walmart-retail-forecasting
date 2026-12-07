@@ -1,0 +1,403 @@
+{
+  "data_quality": {
+    "raw_rows": 6435,
+    "raw_columns": 8,
+    "clean_rows": 6435,
+    "n_stores": 45,
+    "date_start": "2010-02-05",
+    "date_end": "2012-10-26",
+    "n_weeks_per_store_min": 143,
+    "n_weeks_per_store_max": 143,
+    "duplicate_store_date_rows": 0,
+    "missing_counts_before": {
+      "Store": 0,
+      "Date": 0,
+      "Weekly_Sales": 0,
+      "Holiday_Flag": 0,
+      "Temperature": 0,
+      "Fuel_Price": 0,
+      "CPI": 0,
+      "Unemployment": 0
+    },
+    "missing_counts_after": {
+      "Store": 0,
+      "Date": 0,
+      "Weekly_Sales": 0,
+      "Holiday_Flag": 0,
+      "Temperature": 0,
+      "Fuel_Price": 0,
+      "CPI": 0,
+      "Unemployment": 0
+    },
+    "negative_or_zero_sales_rows": 0,
+    "iqr_outliers_global": {
+      "Weekly_Sales": {
+        "q1": 553350.105,
+        "q3": 1420158.66,
+        "iqr": 866808.555,
+        "lower_bound": -746862.7275,
+        "upper_bound": 2720371.4925,
+        "outlier_count": 34,
+        "outlier_pct": 0.53,
+        "holiday_flagged_outliers": 9,
+        "pre_christmas_outliers": 21
+      },
+      "Temperature": {
+        "q1": 47.46,
+        "q3": 74.94,
+        "iqr": 27.48,
+        "lower_bound": 6.24,
+        "upper_bound": 116.16,
+        "outlier_count": 3,
+        "outlier_pct": 0.05,
+        "holiday_flagged_outliers": 0,
+        "pre_christmas_outliers": 0
+      },
+      "Fuel_Price": {
+        "q1": 2.933,
+        "q3": 3.735,
+        "iqr": 0.802,
+        "lower_bound": 1.73,
+        "upper_bound": 4.938,
+        "outlier_count": 0,
+        "outlier_pct": 0.0,
+        "holiday_flagged_outliers": 0,
+        "pre_christmas_outliers": 0
+      },
+      "CPI": {
+        "q1": 131.735,
+        "q3": 212.7433,
+        "iqr": 81.0083,
+        "lower_bound": 10.2226,
+        "upper_bound": 334.2557,
+        "outlier_count": 0,
+        "outlier_pct": 0.0,
+        "holiday_flagged_outliers": 0,
+        "pre_christmas_outliers": 0
+      },
+      "Unemployment": {
+        "q1": 6.891,
+        "q3": 8.622,
+        "iqr": 1.731,
+        "lower_bound": 4.2945,
+        "upper_bound": 11.2185,
+        "outlier_count": 481,
+        "outlier_pct": 7.47,
+        "holiday_flagged_outliers": 32,
+        "pre_christmas_outliers": 9
+      }
+    },
+    "store_level_sales_outliers": {
+      "total_store_iqr_outliers": 300,
+      "store_iqr_outlier_pct": 4.66,
+      "festive_season_outliers": 193,
+      "regular_week_outliers": 107,
+      "modified_z_gt_3_5_count": 223,
+      "interpretation": "Store-level sales outliers occur predominantly during Thanksgiving and the pre-Christmas shopping surge rather than data corruption, so festive peaks are retained for forecasting."
+    }
+  },
+  "statistical_insights": {
+    "q1a_unemployment_impact": {
+      "pooled_pearson_r": -0.1062,
+      "pooled_pearson_p": 1.3448365210233005e-17,
+      "pooled_spearman_rho": -0.0624,
+      "pooled_spearman_p": 5.562381891361681e-07,
+      "fixed_effects_slope_per_1pct": -28335.5,
+      "fixed_effects_p": 3.8468480323499275e-34,
+      "n_stores_total": 45,
+      "n_stores_sig_negative_fdr": 11,
+      "n_stores_sig_positive_fdr": 5,
+      "most_suffering_stores_top5": [
+        {
+          "Store": 38,
+          "Pearson_r": -0.7853,
+          "FDR_q": 0.0,
+          "Slope_Dollar_Per_1Pct": -27799.89,
+          "Pct_Sales_Drop_Per_1Pct": -7.21
+        },
+        {
+          "Store": 44,
+          "Pearson_r": -0.7801,
+          "FDR_q": 0.0,
+          "Slope_Dollar_Per_1Pct": -20160.66,
+          "Pct_Sales_Drop_Per_1Pct": -6.66
+        },
+        {
+          "Store": 39,
+          "Pearson_r": -0.3847,
+          "FDR_q": 1.9e-05,
+          "Slope_Dollar_Per_1Pct": -119050.37,
+          "Pct_Sales_Drop_Per_1Pct": -8.21
+        },
+        {
+          "Store": 42,
+          "Pearson_r": -0.3564,
+          "FDR_q": 9.4e-05,
+          "Slope_Dollar_Per_1Pct": -21230.03,
+          "Pct_Sales_Drop_Per_1Pct": -3.82
+        },
+        {
+          "Store": 41,
+          "Pearson_r": -0.3506,
+          "FDR_q": 0.000113,
+          "Slope_Dollar_Per_1Pct": -166181.38,
+          "Pct_Sales_Drop_Per_1Pct": -13.1
+        }
+      ]
+    },
+    "q1b_seasonality": {
+      "stl_seasonal_strength": 0.9918,
+      "monthly_kruskal_H": 58.995,
+      "monthly_kruskal_p": 1.4242930330209112e-08,
+      "monthly_anova_F": 8.35,
+      "monthly_anova_p": 5.394862058674483e-11,
+      "peak_month": "Dec",
+      "peak_month_lift_pct": 22.44,
+      "trough_month": "Jan",
+      "trough_month_diff_pct": -11.76,
+      "holiday_flag_mean_sales": 1122887.89,
+      "non_holiday_mean_sales": 1041256.38,
+      "holiday_flag_lift_pct": 7.84,
+      "holiday_welch_t": 2.68,
+      "holiday_welch_p": 0.007601552012134143,
+      "holiday_mannwhitney_p": 0.025892032556013488,
+      "top_3_iso_weeks": [
+        {
+          "WeekOfYear": 51,
+          "Chain_Mean_Sales": 78964828.45
+        },
+        {
+          "WeekOfYear": 47,
+          "Chain_Mean_Sales": 66207304.25
+        },
+        {
+          "WeekOfYear": 50,
+          "Chain_Mean_Sales": 60953247.89
+        }
+      ],
+      "bottom_3_iso_weeks": [
+        {
+          "WeekOfYear": 3,
+          "Chain_Mean_Sales": 41367822.3
+        },
+        {
+          "WeekOfYear": 2,
+          "Chain_Mean_Sales": 41348378.26
+        },
+        {
+          "WeekOfYear": 4,
+          "Chain_Mean_Sales": 39717413.83
+        }
+      ]
+    },
+    "q1c_temperature_effect": {
+      "pooled_pearson_r": -0.0638,
+      "pooled_pearson_p": 3.0076476258332265e-07,
+      "pooled_spearman_rho": -0.071,
+      "pooled_spearman_p": 1.2082337249179883e-08,
+      "fe_unadjusted_slope_per_1F": -1072.12,
+      "fe_unadjusted_p": 2.0657262128484077e-11,
+      "fe_season_controlled_linear_slope": 3839.95,
+      "fe_season_controlled_linear_p": 9.792174001950606e-09,
+      "fe_season_controlled_quad_coef": -28.4852,
+      "fe_season_controlled_quad_p": 1.7693431988543135e-08,
+      "n_stores_sig_unadjusted_fdr": 19,
+      "n_stores_sig_season_controlled_fdr": 1
+    },
+    "q1d_cpi_effect": {
+      "pooled_pearson_r": -0.0726,
+      "pooled_pearson_p": 5.438292612177068e-09,
+      "pooled_spearman_rho": -0.055,
+      "pooled_spearman_p": 9.974859594060115e-06,
+      "fixed_effects_slope_per_1cpi": 3263.54,
+      "fixed_effects_p": 1.3325561102437728e-13,
+      "n_stores_sig_positive_fdr": 14,
+      "n_stores_sig_negative_fdr": 7,
+      "top_positive_stores": [
+        {
+          "Store": 38,
+          "Mean_CPI": 128.67966946083916,
+          "Pearson_r": 0.8128368242188554,
+          "Pearson_FDR_q": 1.4894348651217299e-33,
+          "OLS_Slope_Per_1CPI": 18707.175181896622
+        },
+        {
+          "Store": 44,
+          "Mean_CPI": 128.67966946083916,
+          "Pearson_r": 0.7401498169960987,
+          "Pearson_FDR_q": 6.763811274227949e-25,
+          "OLS_Slope_Per_1CPI": 9862.88861028606
+        },
+        {
+          "Store": 39,
+          "Mean_CPI": 214.72906927902093,
+          "Pearson_r": 0.42804310982667815,
+          "Pearson_FDR_q": 1.0888578142757767e-06,
+          "OLS_Slope_Per_1CPI": 21570.973663500303
+        },
+        {
+          "Store": 41,
+          "Mean_CPI": 193.66424294685316,
+          "Pearson_r": 0.39229293576731095,
+          "Pearson_FDR_q": 8.112760283089003e-06,
+          "OLS_Slope_Per_1CPI": 23008.54462441686
+        },
+        {
+          "Store": 42,
+          "Mean_CPI": 128.67966946083916,
+          "Pearson_r": 0.36085894607514185,
+          "Pearson_FDR_q": 5.3626823517018966e-05,
+          "OLS_Slope_Per_1CPI": 9760.440537107694
+        }
+      ],
+      "top_negative_stores": [
+        {
+          "Store": 36,
+          "Mean_CPI": 214.72906927902093,
+          "Pearson_r": -0.915095277672555,
+          "Pearson_FDR_q": 7.976938509627576e-56,
+          "OLS_Slope_Per_1CPI": -12877.306787855778
+        },
+        {
+          "Store": 35,
+          "Mean_CPI": 139.01128350839159,
+          "Pearson_r": -0.42410715649638075,
+          "Pearson_FDR_q": 1.1729373213828887e-06,
+          "OLS_Slope_Per_1CPI": -36731.581995118635
+        },
+        {
+          "Store": 14,
+          "Mean_CPI": 186.28567803776224,
+          "Pearson_r": -0.41975479220453005,
+          "Pearson_FDR_q": 1.352310579089794e-06,
+          "OLS_Slope_Per_1CPI": -37081.55043990122
+        },
+        {
+          "Store": 30,
+          "Mean_CPI": 215.64631062727273,
+          "Pearson_r": -0.2981880476065566,
+          "Pearson_FDR_q": 0.001031030247410289,
+          "OLS_Slope_Per_1CPI": -1566.3569592073661
+        },
+        {
+          "Store": 43,
+          "Mean_CPI": 207.73516234755243,
+          "Pearson_r": -0.2856862669824334,
+          "Pearson_FDR_q": 0.0015265986420206284,
+          "OLS_Slope_Per_1CPI": -2815.73812600484
+        }
+      ]
+    },
+    "q1e_top_performing_stores": {
+      "top_store": 20,
+      "top_5_stores": [
+        {
+          "Rank": 1,
+          "Store": 20,
+          "Total_Sales": 301397792.46,
+          "Mean_Weekly_Sales": 2107676.8703496503,
+          "CV_Pct": 13.090268561738494,
+          "Matched_YoY_Growth_2010_2012_Pct": 4.7131702775322415
+        },
+        {
+          "Rank": 2,
+          "Store": 4,
+          "Total_Sales": 299543953.38,
+          "Mean_Weekly_Sales": 2094712.9606993007,
+          "CV_Pct": 12.708253937002848,
+          "Matched_YoY_Growth_2010_2012_Pct": 14.541859297267457
+        },
+        {
+          "Rank": 3,
+          "Store": 14,
+          "Total_Sales": 288999911.34,
+          "Mean_Weekly_Sales": 2020978.4009790209,
+          "CV_Pct": 15.713673600948333,
+          "Matched_YoY_Growth_2010_2012_Pct": -14.978372029050968
+        },
+        {
+          "Rank": 4,
+          "Store": 13,
+          "Total_Sales": 286517703.8,
+          "Mean_Weekly_Sales": 2003620.3062937064,
+          "CV_Pct": 13.25136279271915,
+          "Matched_YoY_Growth_2010_2012_Pct": 7.396081821899547
+        },
+        {
+          "Rank": 5,
+          "Store": 2,
+          "Total_Sales": 275382440.98,
+          "Mean_Weekly_Sales": 1925751.3355244757,
+          "CV_Pct": 12.342387633191827,
+          "Matched_YoY_Growth_2010_2012_Pct": 0.22772704520614973
+        }
+      ],
+      "most_consistent_store": 37,
+      "lowest_cv_pct": 4.21
+    },
+    "q1f_worst_store_and_significance": {
+      "highest_store": 20,
+      "highest_total_sales": 301397792.46,
+      "highest_mean_weekly_sales": 2107676.87,
+      "worst_store": 33,
+      "worst_total_sales": 37160221.96,
+      "worst_mean_weekly_sales": 259861.69,
+      "bottom_5_stores": [
+        {
+          "Rank": 41,
+          "Store": 38,
+          "Total_Sales": 55159626.42,
+          "Mean_Weekly_Sales": 385731.6532867133,
+          "CV_Pct": 11.087544692154415,
+          "Matched_YoY_Growth_2010_2012_Pct": 25.757957389607245
+        },
+        {
+          "Rank": 42,
+          "Store": 36,
+          "Total_Sales": 53412214.97,
+          "Mean_Weekly_Sales": 373511.9927972028,
+          "CV_Pct": 16.257891245773287,
+          "Matched_YoY_Growth_2010_2012_Pct": -31.558895473611624
+        },
+        {
+          "Rank": 43,
+          "Store": 5,
+          "Total_Sales": 45475688.9,
+          "Mean_Weekly_Sales": 318011.8104895105,
+          "CV_Pct": 11.866844091939749,
+          "Matched_YoY_Growth_2010_2012_Pct": 12.15943269735269
+        },
+        {
+          "Rank": 44,
+          "Store": 44,
+          "Total_Sales": 43293087.84,
+          "Mean_Weekly_Sales": 302748.86601398606,
+          "CV_Pct": 8.179331054568028,
+          "Matched_YoY_Growth_2010_2012_Pct": 17.152596986181834
+        },
+        {
+          "Rank": 45,
+          "Store": 33,
+          "Total_Sales": 37160221.96,
+          "Mean_Weekly_Sales": 259861.69202797202,
+          "CV_Pct": 9.286835290692936,
+          "Matched_YoY_Growth_2010_2012_Pct": -1.8043724147914664
+        }
+      ],
+      "total_sales_gap": 264237570.5,
+      "mean_weekly_gap": 1847815.18,
+      "mean_weekly_gap_95ci": [
+        1802038.05,
+        1893592.3
+      ],
+      "performance_ratio_top_to_worst": 8.11,
+      "welch_t_stat": 79.785,
+      "welch_p_value": 3.5203191255011726e-121,
+      "mannwhitney_u_stat": 20449.0,
+      "mannwhitney_p_value": 2.1073962379283764e-48,
+      "cohens_d_effect_size": 9.436,
+      "all_45_stores_anova_F": 1613.299,
+      "all_45_stores_anova_p": 0.0
+    }
+  }
+}
