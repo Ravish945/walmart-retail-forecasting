@@ -341,7 +341,7 @@ def main() -> None:
                     "Matched_YoY_Growth_2010_2012_Pct": "{:+.2f}%",
                 }
             ),
-            use_container_width=True,
+            width="stretch",
             height=300,
         )
 
@@ -457,7 +457,7 @@ def main() -> None:
                     "Unemployment": "{:.2f}%",
                 }
             ),
-            use_container_width=True,
+            width="stretch",
         )
         st.download_button(
             "Download All 45 Stores 12-Week Forecasts (CSV)",
@@ -483,7 +483,7 @@ def main() -> None:
                     "Q4_Holiday_Fold_RMSE": "${:,.0f}",
                 }
             ),
-            use_container_width=True,
+            width="stretch",
         )
 
         best_col = f"pred_{benchmark.iloc[0]['Model']}"
@@ -506,7 +506,7 @@ def main() -> None:
             data["store_acc"].style.format(
                 {"RMSE": "${:,.0f}", "MAE": "${:,.0f}", "WAPE_Pct": "{:.2f}%", "MAPE_Pct": "{:.2f}%", "R2": "{:.4f}"}
             ),
-            use_container_width=True,
+            width="stretch",
             height=280,
         )
 
@@ -543,7 +543,7 @@ def main() -> None:
                         "Peak_Surge_Cover": "${:,.0f}",
                     }
                 ),
-                use_container_width=True,
+                width="stretch",
             )
 
 
